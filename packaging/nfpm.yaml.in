@@ -1,0 +1,48 @@
+# nfpm template for the .deb and .rpm packages - @ARCH@ and @VERSION@ are
+# filled in by package.sh. Copyright (c) 2026 Dietmar Schnabel,
+# dietmar.schnabel<at>gmail.com - MIT License
+name: kapur
+arch: "@ARCH@"
+platform: linux
+version: "@VERSION@"
+release: "1"
+section: editors
+priority: optional
+maintainer: "Dietmar Schnabel dietmar.schnabel<at>gmail.com"
+vendor: "Dietmar Schnabel"
+license: "MIT"
+description: |
+  Small offline Markdown editor with live preview and HTML export.
+  Starts in its own window, nothing leaves your computer.
+contents:
+  - src: dist/kapur-linux-@ARCH@
+    dst: /usr/bin/kapur
+    file_info:
+      mode: 0755
+  - src: packaging/kapur.desktop
+    dst: /usr/share/applications/kapur.desktop
+  - src: assets/kapur.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/kapur.svg
+  - src: assets/png/kapur-16.png
+    dst: /usr/share/icons/hicolor/16x16/apps/kapur.png
+  - src: assets/png/kapur-24.png
+    dst: /usr/share/icons/hicolor/24x24/apps/kapur.png
+  - src: assets/png/kapur-32.png
+    dst: /usr/share/icons/hicolor/32x32/apps/kapur.png
+  - src: assets/png/kapur-48.png
+    dst: /usr/share/icons/hicolor/48x48/apps/kapur.png
+  - src: assets/png/kapur-64.png
+    dst: /usr/share/icons/hicolor/64x64/apps/kapur.png
+  - src: assets/png/kapur-128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/kapur.png
+  - src: assets/png/kapur-256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/kapur.png
+  - src: assets/png/kapur-512.png
+    dst: /usr/share/icons/hicolor/512x512/apps/kapur.png
+  - src: LICENSE
+    dst: /usr/share/doc/kapur/LICENSE
+  - src: README.md
+    dst: /usr/share/doc/kapur/README.md
+scripts:
+  postinstall: packaging/postinst.sh
+  postremove: packaging/postrm.sh

@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate tag format and sync VERSION
+        run: |
+          if ! echo "$GITHUB_REF_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Tag '$GITHUB_REF_NAME' does not match vx.x.x format." >&2
+            exit 1
+          fi
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          printf '%s\n' "$TAG_VERSION" > VERSION
+          echo "Building release version: $TAG_VERSION"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+
+      - name: Install NSIS (for Windows installer)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Build binaries and installers
+        run: |
+          chmod +x build.sh package.sh packaging/postinst.sh packaging/postrm.sh
+          ./package.sh
+
+      - name: Generate SHA256 checksums
+        run: |
+          cd dist
+          rm -f nfpm-*.yaml
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/kapur-windows-amd64.exe
+            dist/kapur-setup-*.exe
+            dist/kapur-macos-intel
+            dist/kapur-macos-apple-silicon
+            dist/kapur-linux-amd64
+            dist/kapur-linux-arm64
+            dist/kapur_*.deb
+            dist/kapur-*.rpm
+            dist/SHA256SUMS.txt

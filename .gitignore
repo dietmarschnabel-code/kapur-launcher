@@ -1,0 +1,23 @@
+# Build outputs and packaged artifacts
+dist/
+/kapur
+*.exe
+*.deb
+*.rpm
+*.syso
+
+# Go test and coverage artifacts
+*.test
+*.out
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

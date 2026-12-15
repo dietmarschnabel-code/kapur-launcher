@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kapur Markdown Editor
+GenericName=Markdown Editor
+Comment=Write Markdown, preview it live and copy the HTML
+Exec=kapur
+Icon=kapur
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=markdown;html;editor;preview;
+StartupNotify=false
