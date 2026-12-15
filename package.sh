@@ -4,7 +4,7 @@
 #   kapur-<version>-1.x86_64.rpm / .aarch64.rpm (Fedora, openSUSE ...)
 #   kapur-setup-<version>.exe                   (Windows installer, via NSIS)
 #   kapur-windows-amd64.exe                     (Windows, portable, no install)
-# Copyright (c) 2026 Dietmar Schnabel, dietmar.schnabel<at>gmail.com - MIT License
+# Copyright (c) 2026 Dietmar Schnabel, dschnabel64@gmail.com - MIT License
 set -e
 cd "$(dirname "$0")"
 VERSION=$(cat VERSION)

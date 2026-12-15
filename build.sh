@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds Kapur for all platforms into ./dist (needs Go 1.18+ installed).
-# Copyright (c) 2026 Dietmar Schnabel, dietmar.schnabel<at>gmail.com - MIT License
+# Copyright (c) 2026 Dietmar Schnabel, dschnabel64@gmail.com - MIT License
 set -e
 cd "$(dirname "$0")"
 mkdir -p dist

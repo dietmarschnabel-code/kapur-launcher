@@ -7,12 +7,40 @@ window (Chrome/Edge/Brave/Chromium in app mode, otherwise the default browser)
 and quits automatically when the window is closed. Nothing is installed and
 nothing leaves your computer.
 
+## Features
+
+- Markdown to HTML with live preview. The **Copy** button in the preview copies the
+  formatted text, exactly like selecting everything in the preview and pressing
+  Ctrl+C, so it can be pasted with its formatting into Word, LibreOffice or a mail
+  program (select part of the preview and press Ctrl+C to copy less). The menu has
+  **Copy HTML source** (body content) and **Copy HTML source (full page)** (a
+  complete page with CSS) for the HTML code itself.
+- **Export Markdown + images (.zip)** (menu): pictures embedded in the Markdown as
+  `data:image/...;base64,...` (Markdown images, reference definitions and HTML
+  `<img>` tags) are extracted to the folder `images/` (`image-001.png`, ...) and the
+  Markdown refers to them with relative paths such as `images/image-001.png`. This is
+  the layout that importers like Confluence's Markdown import expect. The ZIP is named
+  after the first heading, identical pictures share one file, remote images
+  (`https://...`) stay untouched and the editor content is not changed.
+- HTML to Markdown, in three ways:
+  - **HTML to MD** button (or menu **HTML to Markdown**): converts the selected
+    text, or the whole editor content, from HTML source to Markdown. Ctrl+Z undoes it.
+  - **Paste as Markdown** (on by default, switchable in the menu): formatted text
+    copied from a web page, Google Docs, Word or from the preview pane is converted
+    to Markdown when you paste it. Plain text and code-editor content is pasted unchanged.
+  - Open an `.html` file with **Open**, then click **HTML to MD**.
+- The converter (`htmlToMarkdown` in `app/index.html`) handles headings, bold, italic,
+  strikethrough, inline code, code blocks with language, links, images, nested and
+  task lists, blockquotes, tables with alignment and horizontal rules. Layout-only
+  HTML (colors, fonts, positioning) is dropped, and lists that Word fakes with
+  paragraphs are not recognized.
+
 ## Build
 
 1. Install Go 1.18 or newer from <https://go.dev/dl/>.
 2. Nothing else to copy: `app/index.html` already contains Kapur with CodeMirror,
-   Showdown and all CSS inlined, and `LICENSE` includes the third-party license
-   notices.
+   Showdown and all CSS inlined. Optionally add the original license files of
+   Kapur, CodeMirror and Showdown to `app/` (for example `app/LICENSE-kapur.txt`).
 3. Run `./build.sh` (Linux, macOS, WSL or Git Bash). The binaries appear in `dist/`.
 
 Single platform, for example on Windows PowerShell:
@@ -55,11 +83,10 @@ is the source, the PNG sizes and `kapur.ico` are generated from it).
 
 MIT License, see the file `LICENSE`.
 
-Copyright (c) 2026 Dietmar Schnabel, `dietmar.schnabel<at>gmail.com`
+Copyright (c) 2026 Dietmar Schnabel, `dschnabel64@gmail.com`
 
 This project is based on [Kapur](https://github.com/rioastamal/kapur) by Rio Astamal
 (MIT License, Copyright (c) 2019), whose copyright notice is kept in `LICENSE`.
-`LICENSE` also includes the full third-party license texts for the components
-inlined in `app/index.html` (CodeMirror 5.43.0 under the MIT License, Showdown
-1.8.6 under the BSD 3-Clause License, GitHub2 preview CSS, and the Stack
-Overflow-credited `saveAsFile` helper).
+The inlined libraries CodeMirror and Showdown keep their own licenses (MIT as far
+as I know, please verify in their repositories and add their license texts if you
+redistribute the packages).

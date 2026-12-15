@@ -2,7 +2,7 @@
 // and opens it in its own browser window. Single static binary, no install.
 //
 // Copyright (c) 2026 Dietmar Schnabel
-// dietmar.schnabel<at>gmail.com
+// dschnabel64@gmail.com
 // Licensed under the MIT License, see the file LICENSE.
 //
 // The embedded Kapur editor (folder app/) is based on Kapur by Rio Astamal,
@@ -97,6 +97,7 @@ func main() {
 	// Some Windows setups map .js/.css to wrong types; force the right ones.
 	mime.AddExtensionType(".js", "text/javascript; charset=utf-8")
 	mime.AddExtensionType(".css", "text/css; charset=utf-8")
+	mime.AddExtensionType(".ico", "image/x-icon")
 
 	sub, err := fs.Sub(appFiles, "app")
 	if err != nil {
@@ -120,9 +121,6 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/__hello", func(rw http.ResponseWriter, r *http.Request) {
 		w.hello()
-		rw.WriteHeader(http.StatusNoContent)
-	})
-	mux.HandleFunc("/favicon.ico", func(rw http.ResponseWriter, r *http.Request) {
 		rw.WriteHeader(http.StatusNoContent)
 	})
 	mux.HandleFunc("/__bye", func(rw http.ResponseWriter, r *http.Request) {

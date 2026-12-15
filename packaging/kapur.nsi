@@ -1,5 +1,5 @@
 ; Kapur Markdown Editor - Windows installer (NSIS)
-; Copyright (c) 2026 Dietmar Schnabel, dietmar.schnabel<at>gmail.com - MIT License
+; Copyright (c) 2026 Dietmar Schnabel, dschnabel64@gmail.com - MIT License
 ; Built by package.sh:  makensis -DVERSION=1.0.0 -DROOT=/path/to/project packaging/kapur.nsi
 
 Unicode true
